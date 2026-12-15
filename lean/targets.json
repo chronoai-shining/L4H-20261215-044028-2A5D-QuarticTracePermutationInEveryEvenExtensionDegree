@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-044028-2A5D-QuarticTracePermutationInEveryEvenExtensionDegree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "587f014d7987c4bc477daaaf309798d8951ac56b6283037b188b58a2580033de",
+      "source": {
+        "revision": "37851838a75fcd1f63a2432f63dd8d8b20ecf1da",
+        "path": "README.md",
+        "sha256": "d3509408250adcafc826582d6f01a4c25be04d98714bbc3e5a88c3be4570e5d0",
+        "authors": [
+          "Neranga Fernando",
+          "Bhitali Kousik"
+        ],
+        "locator": "Question 6.6, printed and PDF pages 17–18, ending at the first line of page 18",
+        "prior_credit": "Fernando and Kousik posed the question and listed the positive degree-four case in Table 1. Their Theorem 3.4 and Example 3.5 give the instance in degree six."
+      },
+      "reading": {
+        "en": {
+          "statement": "Put $m=e/2$ and $n=1+2\\cdot4^{m-1}+2\\cdot4^{e-1}+4^e+2\\cdot4^{3m-1}$. Prove that the displayed $g_{n,4}$, namely $$\\begin{aligned}S_{m-1}^2+S_m^{2\\cdot4^{e-1}}+S_eS_{3m-1}+XS_e+S_eS_{e-1}^2S_{m-1}^2\\\\{}+S_eS_{3m-1}+S_eS_{3m-1}^2(S_{m-1}^2+S_{e-1}^2),\\end{aligned}$$ permutes all of $K$ in every allowed extension degree.",
+          "title": "Fernando–Kousik Question 6.6 on quartic trace permutations in even extension degrees",
+          "value": "The formal target tests the displayed polynomial on every allowed extension of the field of order four."
+        },
+        "zh": {
+          "statement": "令 $m=e/2$，$n=1+2\\cdot4^{m-1}+2\\cdot4^{e-1}+4^e+2\\cdot4^{3m-1}$。证明原题所示的 $g_{n,4}$，即$$\\begin{aligned}S_{m-1}^2+S_m^{2\\cdot4^{e-1}}+S_eS_{3m-1}+XS_e+S_eS_{e-1}^2S_{m-1}^2\\\\{}+S_eS_{3m-1}+S_eS_{3m-1}^2(S_{m-1}^2+S_{e-1}^2),\\end{aligned}$$在每个允许的扩张次数下都置换整个 $K$。",
+          "title": "Fernando–Kousik 关于偶数次扩张上四元迹置换多项式的问题 6.6",
+          "value": "形式化目标刻画原显示式在四元域的每个允许扩张上的置换性质。"
+        }
+      }
+    }
+  }
 }
