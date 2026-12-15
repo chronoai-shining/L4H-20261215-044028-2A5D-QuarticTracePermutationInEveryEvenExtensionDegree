@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "let $e>2$ be an even integer",
+      "id": "extension-degree",
+      "lean_fragment": "2 < e → Even e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q=4$, let $e>2$ be an even integer, and let $K$ be any field of order $4^e$.",
+      "id": "field-and-base",
+      "lean_fragment": "  ∀ (K : Type) [Field K] [Fintype K] (e : ℕ),\n    2 < e → Even e → Fintype.card K = 4 ^ e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $m=e/2$ and $n=1+2\\cdot4^{m-1}+2\\cdot4^{e-1}+4^e+2\\cdot4^{3m-1}$.",
+      "id": "half-degree-and-exponent",
+      "lean_fragment": "  let m := e / 2\n  let a := fernandoKousikTrace 4 (m - 1) x\n  let b := fernandoKousikTrace 4 (e - 1) x\n  let c := fernandoKousikTrace 4 (3 * m - 1) x\n  let t := fernandoKousikTrace 4 e x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S_j(X)=\\sum_{i=0}^{j-1}X^{q^i}$.",
+      "id": "trace-sums",
+      "lean_fragment": "def fernandoKousikTrace {K : Type} [Field K] (q j : ℕ) (x : K) : K :=\n  ∑ i ∈ Finset.range j, x ^ (q ^ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_{m-1}^2+S_m^{2\\cdot4^{e-1}}+S_eS_{3m-1}+XS_e+S_eS_{e-1}^2S_{m-1}^2\\\\{}+S_eS_{3m-1}+S_eS_{3m-1}^2(S_{m-1}^2+S_{e-1}^2)",
+      "id": "displayed-polynomial",
+      "lean_fragment": "  a ^ 2 + fernandoKousikTrace 4 m x ^ (2 * 4 ^ (e - 1)) + t * c + x * t +\n    t * b ^ 2 * a ^ 2 + t * c + t * c ^ 2 * (a ^ 2 + b ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fernando and Kousik ask which admissible even extension degrees make the displayed polynomial a permutation of the field.\n\nThe frozen proposition states that every even extension degree greater than two gives a permutation. Put $m=e/2$ and $n=1+2\\cdot4^{m-1}+2\\cdot4^{e-1}+4^e+2\\cdot4^{3m-1}$. The displayed $g_{n,4}$, namely $$\\begin{aligned}S_{m-1}^2+S_m^{2\\cdot4^{e-1}}+S_eS_{3m-1}+XS_e+S_eS_{e-1}^2S_{m-1}^2\\\\{}+S_eS_{3m-1}+S_eS_{3m-1}^2(S_{m-1}^2+S_{e-1}^2),\\end{aligned}$$ permutes all of $K$ in every allowed extension degree.",
+      "id": "permutation-and-source-quantifier",
+      "lean_fragment": "  ∀ (K : Type) [Field K] [Fintype K] (e : ℕ),\n    2 < e → Even e → Fintype.card K = 4 ^ e →\n      Function.Bijective (fernandoKousikQuestionSixSix (K := K) e)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-29c3ee1805e828678783e65ba452a8a2f9bb08e0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the answer that every allowed degree works, by evaluating the displayed trace polynomial on each field of the required size.",
+      "credit": "Neranga Fernando and Bhitali Kousik posed Question 6.6. Their table records the fourth and sixth extension degrees, and their Theorem 3.4 and Example 3.5 cover the sixth degree.",
+      "motivation": "Fernando and Kousik ask which even extension degrees greater than two make this family of Hou polynomials permute the whole extension of the field with four elements.",
+      "statement": "In *A further study of polynomial* $g_{n,q}$ *over finite fields*, Fernando and Kousik ask which admissible even extension degrees make the displayed polynomial a permutation of the field.\n\nThe frozen proposition states that every even extension degree greater than two gives a permutation. Put $m=e/2$ and $n=1+2\\cdot4^{m-1}+2\\cdot4^{e-1}+4^e+2\\cdot4^{3m-1}$. The displayed $g_{n,4}$, namely $$\\begin{aligned}S_{m-1}^2+S_m^{2\\cdot4^{e-1}}+S_eS_{3m-1}+XS_e+S_eS_{e-1}^2S_{m-1}^2\\\\{}+S_eS_{3m-1}+S_eS_{3m-1}^2(S_{m-1}^2+S_{e-1}^2),\\end{aligned}$$ permutes all of $K$ in every allowed extension degree.",
+      "title": "Fernando–Kousik Question 6.6 on quartic trace permutations in even extension degrees"
+    },
+    "zh": {
+      "contribution": "Lean 用原显示式在指定阶的每个域上的取值来表达分类答案，即每个允许的次数都成立。",
+      "credit": "Neranga Fernando 与 Bhitali Kousik 提出第 6.6 题。他们的表收录了四次和六次扩张的实例，定理 3.4 与例 3.5 涵盖六次扩张。",
+      "motivation": "Fernando 与 Kousik 问，在大于二的偶数扩张次数中，哪些次数能使这一族 Hou 多项式置换四元域的整个扩张域。",
+      "statement": "在《有限域上多项式 $g_{n,q}$ 的进一步研究》中，Fernando 与 Kousik 问所列多项式在哪些允许的偶数扩张次数下是置换多项式。\n\n冻结命题给出所有允许次数都成立这一分类。 令 $m=e/2$，$n=1+2\\cdot4^{m-1}+2\\cdot4^{e-1}+4^e+2\\cdot4^{3m-1}$。原题所示的 $g_{n,4}$，即$$\\begin{aligned}S_{m-1}^2+S_m^{2\\cdot4^{e-1}}+S_eS_{3m-1}+XS_e+S_eS_{e-1}^2S_{m-1}^2\\\\{}+S_eS_{3m-1}+S_eS_{3m-1}^2(S_{m-1}^2+S_{e-1}^2),\\end{aligned}$$在每个允许的扩张次数下都置换整个 $K$。",
+      "title": "Fernando–Kousik 关于偶数次扩张上四元迹置换多项式的问题 6.6"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-044028-2A5D-QuarticTracePermutationInEveryEvenExtensionDegree",
+  "review_scope": {
+    "boundary_cases": "e=4 为首个有效次数，e=2 与全部奇数在范围外。m−1≥1，3m−1>e。S_0 为空和。x=0 为合法输入，零迹与非零迹均被覆盖。",
+    "correspondence": {
+      "conclusion": "原题要求判定哪些允许次数给出双射。冻结命题给出的分类答案为每个允许次数都给出双射。",
+      "correspondence": "README 第 5、7、29、31 行分别载明作者问哪些允许次数成立，以及冻结命题给出全部允许次数成立的分类。英文题面用固定 PDF 的正式题名，中文题面保留题名译文及相同的数学下标。双语公式与 Lean 的有限迹和、七项显示式和整域双射逐一对应。",
+      "definitions": "q=4，m=e/2，n 取五项明确的四进制基位。S_j 为从 i=0 到 j−1 的 Frobenius 幂和，S_0=0。整域置换即求值映射 K → K 为双射。",
+      "hypotheses": "e 为大于 2 的偶整数。K 是任意阶为 4^e 的域。参数 m 和 n 都由 e 唯一给定。",
+      "reviewer": "site-review-3OgLRUrEZZ1CAH6_gdfhTYAyCx69S97kixJMI1X0oxo",
+      "scope": "覆盖原第 6.6 题的全部允许偶次数及冻结全称答案。原作者的定理 3.4 和例 3.5 对应 e=6，表 1 记录 e=4 和 e=6。完整分类由本审核给出的迹纤维推导覆盖。",
+      "source_statement": "Fernando 与 Kousik 第 6.6 题位于固定原论文第 17–18 页。原文按次数提问 “Question 6.6. Let q = 4 and e > 2 be even. Let $n=1\\cdot q^0+2\\cdot q^{e/2-1}+2\\cdot q^{e-1}+1\\cdot q^e+2\\cdot q^{(3e-2)/2}$. Find conditions on e for which \\[\\begin{aligned}g_{1\\cdot q^0+2\\cdot q^{e/2-1}+2\\cdot q^{e-1}+1\\cdot q^e+2\\cdot q^{(3e-2)/2}}&=S_{e/2-1}^2+S_{e/2}^{2\\cdot q^{e-1}}+S_eS_{3e/2-1}+XS_e+S_eS_{e-1}^2S_{e/2-1}^2\\\\&{}+S_eS_{3e/2-1}+S_eS_{3e/2-1}^2(S_{e/2-1}^2+S_{e-1}^2)\\end{aligned}\\] is a PP of \\(\\mathbb{F}_{q^e}\\).” 数学排版和换行转成 TeX。 https://arxiv.org/pdf/2606.01037v1#page=17 https://arxiv.org/pdf/2606.01037v1#page=18"
+    },
+    "dependencies": "Lean 仅导入 Mathlib，目标使用有限域结构、自然数奇偶性与算术、有限求和及双射定义。书面推导使用 Frobenius 和相对迹，文献中的其他题号结果无需调用。",
+    "domains": "q 固定为 4。e=2m≥4 且 m 为自然数，K 为任意阶 4^e 的有限域，x 取 K 全部元素。自然数域承载次数、求和下标和指数，所有多项式的点值在 K 中。",
+    "nonvacuity": "每个允许次数都有相应有限域。表 1 在 e=4 时列 n=2441，在 e=6 时列 n=137249。本轮在阶为 256、4096、65536 的三个二进制扩域模型上逐点复算了显示式与化简式，三个模型均取得与域阶相等的不同输出数。书面推导覆盖所有允许次数。 https://arxiv.org/pdf/2606.01037v1#page=20 https://arxiv.org/pdf/2606.01037v1#page=21",
+    "preparer": "site-publication-29c3ee1805e828678783e65ba452a8a2f9bb08e0",
+    "reviewer": "site-review-3OgLRUrEZZ1CAH6_gdfhTYAyCx69S97kixJMI1X0oxo",
+    "source_sha256": "965ecb9ca36ce25b10dc974989842a832ff4cb7e4e85aca181781582232250ad",
+    "target_digest": "587f014d7987c4bc477daaaf309798d8951ac56b6283037b188b58a2580033de"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Neranga Fernando",
+      "Bhitali Kousik"
+    ],
+    "locator": "Question 6.6, printed and PDF pages 17–18, ending at the first line of page 18",
+    "path": "README.md",
+    "prior_credit": "Fernando and Kousik posed the question and listed the positive degree-four case in Table 1. Their Theorem 3.4 and Example 3.5 give the instance in degree six.",
+    "revision": "29c3ee1805e828678783e65ba452a8a2f9bb08e0",
+    "sha256": "965ecb9ca36ce25b10dc974989842a832ff4cb7e4e85aca181781582232250ad"
+  },
+  "source_digest": "965ecb9ca36ce25b10dc974989842a832ff4cb7e4e85aca181781582232250ad",
+  "sources": {
+    "README.md": {
+      "sha256": "965ecb9ca36ce25b10dc974989842a832ff4cb7e4e85aca181781582232250ad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef fernandoKousikTrace {K : Type} [Field K] (q j : ℕ) (x : K) : K :=\n  ∑ i ∈ Finset.range j, x ^ (q ^ i)\n\ndef fernandoKousikQuestionSixSix {K : Type} [Field K] (e : ℕ) (x : K) : K :=\n  let m := e / 2\n  let a := fernandoKousikTrace 4 (m - 1) x\n  let b := fernandoKousikTrace 4 (e - 1) x\n  let c := fernandoKousikTrace 4 (3 * m - 1) x\n  let t := fernandoKousikTrace 4 e x\n  a ^ 2 + fernandoKousikTrace 4 m x ^ (2 * 4 ^ (e - 1)) + t * c + x * t +\n    t * b ^ 2 * a ^ 2 + t * c + t * c ^ 2 * (a ^ 2 + b ^ 2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Fintype K] (e : ℕ),\n    2 < e → Even e → Fintype.card K = 4 ^ e →\n      Function.Bijective (fernandoKousikQuestionSixSix (K := K) e)\n",
+    "state": "preparing",
+    "target_digest": "587f014d7987c4bc477daaaf309798d8951ac56b6283037b188b58a2580033de"
+  },
+  "target_id": "proposition"
+}

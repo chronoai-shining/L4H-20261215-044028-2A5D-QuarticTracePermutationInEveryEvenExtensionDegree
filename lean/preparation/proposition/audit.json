@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "e=0,1,2 因严格下界排除，e=3 和其余奇数因偶性排除。没有上界。",
+      "clause": "extension-degree",
+      "conclusion": "作为参数范围，Lean 恰好遍历原文可分类的偶数 4、6、8、… 。全称后件的地位在结论条款另核。",
+      "definitions": "原文的次数是正整数。满足 e>2 的整数与满足 2 < e 的自然数一一对应，Even e 等价于 e=2m。",
+      "dependencies": "自然数严格序和 Even 确定参数域。",
+      "hypotheses": "同时要求 e>2 和偶性。没有模 4、模 10 或固定次数假设。",
+      "nonvacuity": "e=4 为首个合格次数。e=6、8、10 均在量词内，定理 3.4 自身的模 10 假设无法移入这个目标。",
+      "quantifiers": "原文在次数范围内询问哪些 e 满足性质。Lean 对每个 e : ℕ 绑定该性质，要求每个允许的 e 都满足。",
+      "scope_and_credit": "Fernando 与 Kousik 原题的次数限制见第 17 页。 https://arxiv.org/pdf/2606.01037v1#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "e=4 的域阶为 256，e=6 的域阶为 4096。q=2 或 q=8 不是该参数的另一分支。同阶的任意模型可运输同一性质。",
+      "clause": "field-and-base",
+      "conclusion": "目标覆盖 K 的全体元素和全部域模型。域同构保持 0、1、加法、乘法和自然数幂，故保持该求值映射的双射性。",
+      "definitions": "固定 q=4。有限域的阶 4^e=2^{2e} 强制特征 2，并给出唯一的四元子域。Fintype.card K 表示整个域的元素个数。",
+      "dependencies": "有限域的存在、唯一性及子域刻画解释原文标准记号。函数内各次迹和显式使用常数 4。",
+      "hypotheses": "K 带域结构和有限枚举，元素数必须等于 4^e，合格 e 由下界和偶性给定。",
+      "nonvacuity": "每个允许 e 都有阶 4^e 的有限域，所以域基数蕴含并非对该参数域空泛成立。",
+      "quantifiers": "原文对每个候选 e 讨论 F_{4^e}。Lean 外层量化 K 和 e，card 等式筛选每个 e 的全部有限域模型。域同构下求值可传递，故与每个 e 的标准有限域模型等价。",
+      "scope_and_credit": "原题的 q=4 在第 17 页，整域 F_{q^e} 在第 18 页首行。 https://arxiv.org/pdf/2606.01037v1#page=17 https://arxiv.org/pdf/2606.01037v1#page=18",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m−1≥1，0<m−1<e−1<e<3m−1。e=4 时五个基位为 0,1,3,4,5，e=6 时为 0,2,5,6,8。",
+      "clause": "half-degree-and-exponent",
+      "conclusion": "n 随 e 确定，且所有迹和下标使用同一个 m 与 e。目标直接求值显示式。",
+      "definitions": "原文字面基位为 0、e/2−1、e−1、e、(3e−2)/2，系数依次为 1、2、2、1、2。m=e/2 使最后一位等于 3m−1。Lean 的该片段落实这些下标和完整迹，指数族 n 的算术标记保存在 README 和双语题面。显示式与该指数族的函数恒等式见后续审核。",
+      "dependencies": "偶性保证 (3e−2)/2=3(e/2)−1。对照论文等式 (1.1) 可把指数五项化为五个因子的迹移位。",
+      "hypotheses": "e=2m≥4，m≥2。自然数除法取精确一半，三个减一均有正的被减数。",
+      "nonvacuity": "e=4 得 n=2441，e=6 得 n=137249。表 1 的相应四进制数字从低位起为 1,2,0,2,1,2 和 1,0,2,0,0,2,1,0,2。",
+      "quantifiers": "给定 e 后，m=e/2 与 n(e) 都唯一。x 每次独立取 K 中任意元素。Lean 通过迹和算式给出同一个由 n(e) 标识的函数。",
+      "scope_and_credit": "参数表达式出自第 17 页。表 1 第 20–21 页给两个独立行。 https://arxiv.org/pdf/2606.01037v1#page=17 https://arxiv.org/pdf/2606.01037v1#page=20 https://arxiv.org/pdf/2606.01037v1#page=21",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j=0 时为空和。q=4 时 j=1 给 x，x=0 时所有项为 0。实际调用的最小下标 m−1≥1。",
+      "clause": "trace-sums",
+      "conclusion": "定义递归含义与原文 §2 的 Frobenius 幂和一致。下标大于 e 的和仍按同一有限上限求值。",
+      "definitions": "Finset.range j 的自然数恰为 i<j 的非负整数，各项是 x 的自然数幂 q^i。全迹 S_e 在该 K 上等于相对迹至四元子域。",
+      "dependencies": "自然数幂、Finset.range 和域的有限加法。相对迹解释依赖 4 次 Frobenius。",
+      "hypotheses": "函数一般接受自然数 q 和 j，目标的全部调用将 q 固定为 4。求和在 K 中。",
+      "nonvacuity": "e=4 时 S_{m−1}(x)=x，S_m(x)=x+x^4，实际使用的最大下标为 5。",
+      "quantifiers": "给定 q、j 和 x，求和遍历每个 i=0,…,j−1 一次。目标传入 q=4，且 x 在 K 中任取。",
+      "scope_and_credit": "第 3 页 §2 定义 S_j、S_0 和相对迹，并在第 17 页应用到原题。 https://arxiv.org/pdf/2606.01037v1#page=3 https://arxiv.org/pdf/2606.01037v1#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 给 0，t=S_e(x)=0 时得到 x^{2·4^{e−1}}。e=4 时 3m−1=5 超过 e，仍取五项迹和。",
+      "clause": "displayed-polynomial",
+      "conclusion": "冻结 README、双语管理公式与 Lean 逐项一致，保留原式在换行前后各出现一次的 S_e S_{3m−1}。在这些 K 中两个相同的项相加为零。按等式 (1.1) 展开同样得到该域函数。",
+      "definitions": "a,b,c,t 分别是 S_{m−1},S_{e−1},S_{3m−1},S_e 在同一 x 的值。各项依序为 a²、S_m(x)^{2·4^{e−1}}、tc、xt、tb²a²、tc、tc²(a²+b²)。",
+      "dependencies": "自然数幂和域运算，特征 2 的 Frobenius 加法性，以及 x^{4^e}=x。",
+      "hypotheses": "x 为任意域元素。第二项的复合幂和末项的括号与 PDF 一致，特征 2 由域阶推出。",
+      "nonvacuity": "对阶 256、4096、65536 的三个具体二进制扩域逐值代入，显示式和化简式一致，分别取得 256、4096、65536 个不同输出。",
+      "quantifiers": "固定任一合格的 K,e，对 K 的每个 x 求这七个加项。",
+      "scope_and_credit": "固定 PDF 第 17 页的显示式与 README 第 7、31 行及 Target.lean 第 14–15 行均保留重复的交叉项。 https://arxiv.org/pdf/2606.01037v1#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零迹和三个非零迹纤维均由推导覆盖。原题不询问 e=2、奇数 e 或其他 q。第 6.2 题的偶次数否定结论只适用于其另一多项式。",
+      "clause": "permutation-and-source-quantifier",
+      "conclusion": "冻结稿的两个语言版本都先转述作者寻找满足条件的次数，再把每个允许次数都成立的结论归给冻结命题。英语末句和中文末句均陈述全域置换，与 Lean 后件及保留的独立书面推导相符。",
+      "definitions": "Function.Bijective 是单射和满射的合取。定义所用的域也是值域。",
+      "dependencies": "整域双射、有限域上单射推出满射、迹纤维和二进制 Frobenius。",
+      "hypotheses": "仅在 q=4、e>2 为偶数和 card K=4^e 时提出双射。证明使用特征 2 的迹分解和平方 Frobenius。",
+      "nonvacuity": "e=4 和 e=6 曾被原作者列为正例。独立推导说明 e=8 和任意更大的允许次数也成立。",
+      "quantifiers": "在每个 e，PP 的定义要求 K 到 K 的函数为双射，即每个输出在 K 恰有一个原像。源文要求找出满足该性质的 e。冻结 README、双语陈述及 Lean 给出所有允许 e 均满足的命题。",
+      "scope_and_credit": "原作者在印刷和 PDF 第 17 页写 Find conditions on e for which。第 18 页首行是 is a PP of Fqe。 https://arxiv.org/pdf/2606.01037v1#page=17 https://arxiv.org/pdf/2606.01037v1#page=18",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "42ed2e044f7d232d0ceb337755316f32f2a66f0f2c0c4ac89b5c00c662090751",
+  "repository": "lean4human/L4H-20261215-044028-2A5D-QuarticTracePermutationInEveryEvenExtensionDegree",
+  "reviewer_operation": "site-review-3OgLRUrEZZ1CAH6_gdfhTYAyCx69S97kixJMI1X0oxo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "本轮核对永久题号 L4H-20261215-044028-2A5D-QuarticTracePermutationInEveryEvenExtensionDegree，内部编号 6b20c4bc6b60a4682e2f2a5d，审核修订 7，冻结提交 29c3ee1805e828678783e65ba452a8a2f9bb08e0，审核状态 awaiting_review，管理快照 publishedRevision 为 1。review-context.json 的手稿、目标和仓库坐标与管理快照的发布坐标一致。README 第 25 行记录上一版提交 4f682bcce23e13c68f96f58e406eeacf3bd5ae5e。Target.lean 与原简报对应旧快照的目标及管理快照解码后的 leanStatement 字节一致，SHA-256 为 587f014d7987c4bc477daaaf309798d8951ac56b6283037b188b58a2580033de，等于审核坐标的 targetDigest。新版 README.md、admin-current.json 和 review-context.json 的 SHA-256 依次为 965ecb9ca36ce25b10dc974989842a832ff4cb7e4e85aca181781582232250ad、13afa7c5d74a11802d6303d5b3d7ad61a6dee3c2e3d69fe7cb33cddb40dee55b、43126b5eabfa34760009a5baeb461f931ef9a7b5e06cf368de537b8760a9f518。\n\n上一轮评审回执的证据 SHA-256 为 adc579330e210fc50a7743906d7edc022963f4f41780c37b5cab6cdd690ab748，重算一致。本轮沿用已复核的原题转写、参数逐项对应、后续文献归属与书面推导，从修订 7 的 README.md 与 Target.lean 重新截取全部六对连续逐字锚点。\n\nREADME 第 1、5 与 7、11、15 行逐字对应管理端英文标题、陈述、来源、假设，并与英文预览相同。README 第 29 与 31、35 行逐字对应管理端中文陈述和来源。管理端中英文假设和陈述的 TeX 片段逐项相同。英文改为 “The frozen proposition states that every even extension degree greater than two gives a permutation.” 中文“冻结命题给出所有允许次数都成立这一分类。”的范围由同页题设和中文管理假设固定为大于 2 的偶数。两种语言都先转述作者的问题，再把全称答案归给冻结命题，末句明确断言每个允许次数下置换整个域。\n\n固定 PDF 首页及元数据确认英文题名 A further study of polynomial g_{n,q} over finite fields、作者 Neranga Fernando 与 Bhitali Kousik。首页版本水印为 arXiv:2606.01037v1 [math.NT] 31 May 2026，元数据标识含同一 v1。README 第 5 行及英文管理题面复现正式题名的词序与下标。第 29 行及中文管理题面用“有限域上多项式 g_{n,q} 的进一步研究”，保留原记号及题意。固定 PDF 共 21 页，其 SHA-256 为 15b0306d11181b8a22f2a2289d28c77f561aebdb7b708ceaf6bbaa001b7f3bfd。 https://arxiv.org/pdf/2606.01037v1#page=1\n\n以 Pandoc 3.9 的 GFM 解析和 MathML 输出分别渲染 README 的原题区和管理快照两种语言的陈述、来源、假设，检查生成的标记。两处题名各生成行内 msub，基底为 g，下标由 n、逗号及 q 组成。两种陈述各生成一个两行块公式，管理假设各生成五个行内数学元素，来源段保持纯文本。另以 KaTeX 0.16.21 对两种语言各十一处公式生成 HTML 和 MathML，题名中的下标产生 msub 与可视的 msupsub 布局，块式产生 katex-display 和两行公式。渲染核对以冻结文本的本地输出为准。\n\nREADME 第 11、35 行及管理端双语 source 均用两位原作者、arXiv:2606.01037v1、日期、DOI 10.48550/arXiv.2606.01037 和第 6.6 题定位来源。三条引文的中英文 citation 采用同一姓名、版号、日期及 DOI。所有这些纯文本字段均未含数学分隔符或下标语法。DOI 的主号与固定 PDF 一致，精确版本由 v1 及三个带页锚的 PDF URL 固定。中英定位用相同的印刷页码和 PDF 页码。 https://arxiv.org/pdf/2606.01037v1#page=1 https://arxiv.org/pdf/2606.01037v1#page=17\n\n第 6.6 题是唯一带 origin 的引文，proposers 为 Neranga Fernando、Bhitali Kousik，sourceYear 和 year 均为 2026。固定 PDF 第 17 页有题号、次数和基域假设、五项指数、“Find conditions on e for which”及七项公式。第 18 页正文首行继续写 “is a PP of” 后接阶为 q^e 的域。第 3 页第 2 节定义 S_j、S_0 和相对迹。英文预览与管理端三条英文引文的 citation、locator、url 一致，中文 locator 对应同一题号、节号或表号、页码与实例。 https://arxiv.org/pdf/2606.01037v1#page=3 https://arxiv.org/pdf/2606.01037v1#page=17 https://arxiv.org/pdf/2606.01037v1#page=18\n\n固定 PDF 第 20 页表 1 的 (2441,4;4) 指第 6.6 题。第 21 页续表的 (137249,6;4) 指定理 3.4。“Desirable”按第 2 页定义为 g_{n,q} 在相应域上为置换。第 8 页定理 3.4 的基位是 0、2、e−1、e、e+2，假设 e>3、e 为偶数且 e≢0 (mod 10)。在 e=6 时 m=3，因此 m−1=2、3m−1=e+2=8，且 e=6 满足该定理全部次数约束。例 3.5 明写 e=6 和 n=137249，其外层平方作用于括号中的整项，零迹时为 z²，非零迹时为 tS₃+S₂²+t²。本轮在 4096 个输入上逐点验证此式与冻结显示式相同。第 8 页与表 1 两条登记均为实例引文，README 第 23 行及管理端 priorCredit 给出相同的实例归属。 https://arxiv.org/pdf/2606.01037v1#page=2 https://arxiv.org/pdf/2606.01037v1#page=8 https://arxiv.org/pdf/2606.01037v1#page=20 https://arxiv.org/pdf/2606.01037v1#page=21\n\n固定后续文献是 Zixuan He 的 Trace fibers and exact permutation criteria for exponent families。固定 PDF 首页与抽取文本确认作者及题名，PDF 第 3、5、7、8 页与抽取文本给出相同的四处定理标题和家族指数。定理 1、2、3、4 分别对应 Fernando–Kousik 第 6.4、6.1、6.3、3.7 题。比较原指数式时，它们依次给 q−1+(q−2)q²+q^e+q^(e+2)、q−1+(q−1)q^m+q^(2m)、1+(q−1)q^m+(q−1)q^(2m)、1+3·4^(e−2)+4^(e+1)，与本题五个基位的指数族不同。四个后续分类的归属分别保留在各自题号。本审核的全范围推导直接来自冻结式。upstream.lean 第 21–24、35–42、412–416 行把 displayed_bijective_iff 限定到第 6.2 题的三项显示式，断言其在 e>2 时恰好 e=3 双射。归功只在第 6.2 题。He 的固定 PDF 的 SHA-256 为 4cac179bb62f0eb8c15983ac50ccee2c9f5ce9bd26d0f0753d0a4e557c066c69。\n\n以下是针对冻结显示式的独立书面推导。给定任意允许的 e=2m 和 K，设 τ=S_e，a=S_{m−1}(x)，b=S_{e−1}(x)，c=S_{3m−1}(x)，t=τ(x)∈F₄，z=x^{4^{e−1}}。恒等式 x^{4^e}=x 给出 c=a+t、b=t+z、S_m(x)^{4^{e−1}}=z+a 和 a⁴=S_m(x)+x。\n\n与指数定义的对应可由原论文 (1.1) 验证。在 K 的代数闭包中取任一满足 u⁴+u=x 的根 u，有 u^{4^j}=u+S_j(x)。n 的五个四进制位于是给出 u(u+t)(u+a)²(u+b)²(u+c)²。对四个根求和，令 p_j 为 j 次幂和。四根是任一根加上 F₄ 的元素，且各不相同。特征 2 给出 p₀=p₁=p₂=0，对四个平移的三次幂展开并用 F₄ 的非零元素三次幂均为 1，得到 p₃=1。根方程给出 p_j=p_{j−3}+x p_{j−4}（j≥4），所以 p₄=p₅=p₈=0、p₆=1、p₇=x。展开后只有 u³、u⁶、u⁷ 有贡献，结果为 tB+A+tx，其中 A=a²+b²+c²=z²，B=a²b²+c²(a²+b²)。冻结显示式的前两项也合为 z²，两项 tc 抵消，其余项为 tx+tB，验证了整个域上的等式。 https://arxiv.org/pdf/2606.01037v1#page=1\n\n由 c=a+t 得 B=a⁴+t²(a²+b²)。当 t=0 时，F(x)=z²，是全域上的 Frobenius 自同构在零迹纤维的限制。当 t≠0 时 t³=1，故 F(x)=z²+tx+ta⁴+a²+b²=tS_m(x)+a²+t²。相对迹 τ 对 4 次 Frobenius 不变，与平方交换，且对四元子域线性。逐项取迹得到 τ(tS_m(x))=(m mod 2)t²、τ(a²)=((m−1) mod 2)t²、τ(t²)=0，所以输出的迹为 t²。零迹式也输出迹零，因而不同输入迹纤维的值不会相撞。\n\n固定非零 t，写 x=ty，此时 τ(y)=1，并有 F(ty)=t²(H(y)+1)，其中 H(y)=S_m(y)+S_{m−1}(y)²=∑_{j=0}^{e−2} y^{2^j}。H 是加性映射。若 H(y)=0，则 H(y)²+H(y)=y^{2^{e−1}}+y=0。由于 |K|=2^{2e} 且 gcd(e−1,2e)=1，二进制 Frobenius 的第 e−1 次和第 2e 次迭代均固定 y，故 Frobenius 本身固定 y，得到 y∈F₂。H 有奇数 e−1 项，在 F₂ 上为恒等，故 y=0。H 的单射性覆盖任意非零迹纤维。结合零迹纤维和整个有限域上的单射即双射，得到每个允许 e 均成立。相对迹是可分有限域扩张的满射，因此这四个迹值确实都有输入。\n\n本轮复算使用 GF(2) 多项式基，e=4、6、8 的模多项式以位掩码 0x11b、0x1053、0x1100b 表示，并用 Frobenius 幂和多项式最大公因式复核不可约性。逐点核对七项显示式与化简式，依次得到 256、4096、65536 个不同输出。每个模型的四个迹纤维大小相等，依次为 64、1024、16384。三个 n 值依次为 2441、137249、8487041。全称结论由上面的书面推导给出。",
+  "source_digest": "965ecb9ca36ce25b10dc974989842a832ff4cb7e4e85aca181781582232250ad",
+  "target_id": "proposition"
+}
