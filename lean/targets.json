@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "587f014d7987c4bc477daaaf309798d8951ac56b6283037b188b58a2580033de",
       "source": {
-        "revision": "4f682bcce23e13c68f96f58e406eeacf3bd5ae5e",
+        "revision": "29c3ee1805e828678783e65ba452a8a2f9bb08e0",
         "path": "README.md",
-        "sha256": "4ff5de0a4bcdd95721105f7e07cc488ba5142301f64474b54e0ee80d8b02446c",
+        "sha256": "965ecb9ca36ce25b10dc974989842a832ff4cb7e4e85aca181781582232250ad",
         "authors": [
           "Neranga Fernando",
           "Bhitali Kousik"
@@ -27,12 +27,12 @@
       },
       "reading": {
         "en": {
-          "statement": "Fernando and Kousik ask which admissible even extension degrees make the displayed polynomial a permutation of the field.\n\nThe frozen proposition gives the classification that every allowed degree is admissible. Put $m=e/2$ and $n=1+2\\cdot4^{m-1}+2\\cdot4^{e-1}+4^e+2\\cdot4^{3m-1}$. The displayed $g_{n,4}$, namely $$\\begin{aligned}S_{m-1}^2+S_m^{2\\cdot4^{e-1}}+S_eS_{3m-1}+XS_e+S_eS_{e-1}^2S_{m-1}^2\\\\{}+S_eS_{3m-1}+S_eS_{3m-1}^2(S_{m-1}^2+S_{e-1}^2),\\end{aligned}$$ permutes all of $K$ in every allowed extension degree.",
+          "statement": "In *A further study of polynomial* $g_{n,q}$ *over finite fields*, Fernando and Kousik ask which admissible even extension degrees make the displayed polynomial a permutation of the field.\n\nThe frozen proposition states that every even extension degree greater than two gives a permutation. Put $m=e/2$ and $n=1+2\\cdot4^{m-1}+2\\cdot4^{e-1}+4^e+2\\cdot4^{3m-1}$. The displayed $g_{n,4}$, namely $$\\begin{aligned}S_{m-1}^2+S_m^{2\\cdot4^{e-1}}+S_eS_{3m-1}+XS_e+S_eS_{e-1}^2S_{m-1}^2\\\\{}+S_eS_{3m-1}+S_eS_{3m-1}^2(S_{m-1}^2+S_{e-1}^2),\\end{aligned}$$ permutes all of $K$ in every allowed extension degree.",
           "title": "Fernando–Kousik Question 6.6 on quartic trace permutations in even extension degrees",
           "value": "The formal target tests the displayed polynomial on every allowed extension of the field of order four."
         },
         "zh": {
-          "statement": "Fernando 与 Kousik 问所列多项式在哪些允许的偶数扩张次数下是置换多项式。\n\n冻结命题给出所有允许次数都成立这一分类。 令 $m=e/2$，$n=1+2\\cdot4^{m-1}+2\\cdot4^{e-1}+4^e+2\\cdot4^{3m-1}$。原题所示的 $g_{n,4}$，即$$\\begin{aligned}S_{m-1}^2+S_m^{2\\cdot4^{e-1}}+S_eS_{3m-1}+XS_e+S_eS_{e-1}^2S_{m-1}^2\\\\{}+S_eS_{3m-1}+S_eS_{3m-1}^2(S_{m-1}^2+S_{e-1}^2),\\end{aligned}$$在每个允许的扩张次数下都置换整个 $K$。",
+          "statement": "在《有限域上多项式 $g_{n,q}$ 的进一步研究》中，Fernando 与 Kousik 问所列多项式在哪些允许的偶数扩张次数下是置换多项式。\n\n冻结命题给出所有允许次数都成立这一分类。 令 $m=e/2$，$n=1+2\\cdot4^{m-1}+2\\cdot4^{e-1}+4^e+2\\cdot4^{3m-1}$。原题所示的 $g_{n,4}$，即$$\\begin{aligned}S_{m-1}^2+S_m^{2\\cdot4^{e-1}}+S_eS_{3m-1}+XS_e+S_eS_{e-1}^2S_{m-1}^2\\\\{}+S_eS_{3m-1}+S_eS_{3m-1}^2(S_{m-1}^2+S_{e-1}^2),\\end{aligned}$$在每个允许的扩张次数下都置换整个 $K$。",
           "title": "Fernando–Kousik 关于偶数次扩张上四元迹置换多项式的问题 6.6",
           "value": "形式化目标刻画原显示式在四元域的每个允许扩张上的置换性质。"
         }
